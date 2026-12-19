@@ -1,0 +1,31 @@
+# v2 二开层 .gitignore 片段（合并进 fork 根目录 .gitignore）
+# 登录凭证与运行数据：绝不入库
+data/
+**/session.json
+**/owner.json
+*.session
+# 媒体与聊天记录
+media/
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.wav
+*.mp3
+# 日志与状态
+*.log
+*.jsonl
+hooks/state/
+ilink-pending.json
+ilink-processing.json
+ilink-resident-live-heartbeat.json
+shared-context.md
+# 备份与缓存
+backup/
+backup-*/
+*.bak
+*.bak-*
+__pycache__/
+.venv/
