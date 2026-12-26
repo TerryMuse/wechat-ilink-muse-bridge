@@ -63,17 +63,8 @@ def decide(path, kind="video"):
     info = probe_media(path)
     if size <= DIRECT_MAX_BYTES:
         return "direct", {**info}
-    dur = info["duration_s"]
-    if not dur:
-        return "link", {**info, "reason": "unknown duration"}
-    total_kbps = COMPRESS_TARGET_BYTES * 8 / dur / 1000
-    video_kbps = total_kbps - AUDIO_BITRATE_KBPS
-    if video_kbps < MIN_VIDEO_BITRATE_KBPS:
-        return "link", {**info, "video_kbps": round(video_kbps),
-                        "reason": "compress would destroy quality"}
-    return "compress", {**info, "video_kbps": round(video_kbps),
-                        "target_bytes": COMPRESS_TARGET_BYTES}
-
+    return "link", {**info, "reason": "over direct cap; never compress"}
+  
 
 def compress_to_target(src, dst, target_bytes=COMPRESS_TARGET_BYTES):
     """Two-pass-free single encode sized to target; returns dst size."""
